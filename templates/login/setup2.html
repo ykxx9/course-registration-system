@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/setup2.css') }}" />
+    <title>Setup your Account — Choose Plan</title>
+  </head>
+  <body>
+    <main>
+      <h1>Setup your Account</h1>
+
+      <!-- Progress steps (no CSS) -->
+      <nav aria-label="Progress">
+        <ol>
+          <li>
+            <span>1</span>
+            <div>Basic Information</div>
+          </li>
+          <li aria-current="step">
+            <span>2</span>
+            <div>Choose Plan</div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>Select Payment</div>
+          </li>
+          <li>
+            <span>4</span>
+            <div>Finish</div>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Billing toggle -->
+      <section aria-label="Billing period">
+        <p>
+          <button type="button">Yearly</button>
+          <button type="button">Monthly</button>
+        </p>
+      </section>
+
+      <!-- Plans -->
+      <section aria-label="Plans">
+        <ul>
+          <li>
+            <article>
+              <h2>Free</h2>
+              <ul>
+                <li>Information Features 1</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+              </ul>
+              <p>
+                <s>₹1000</s>
+                <strong>₹1000</strong>
+              </p>
+              <p>
+                <a href="#select-free">Select Free</a>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <h2>Basic</h2>
+              <ul>
+                <li>Information Features 1</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+              </ul>
+              <p>
+                <s>₹1000</s>
+                <strong>₹4000</strong>
+              </p>
+              <p>
+                <a href="#select-basic">Select Basic</a>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <h2>Standard</h2>
+              <ul>
+                <li>Information Features 1</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+              </ul>
+              <p>
+                <s>₹1000</s>
+                <strong>₹6000</strong>
+              </p>
+              <p>
+                <a href="#select-standard">Select Standard</a>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <h2>Premium</h2>
+              <ul>
+                <li>Information Features 1</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+                <li>Information Features 2</li>
+              </ul>
+              <p>
+                <s>₹1000</s>
+                <strong>₹8000</strong>
+              </p>
+              <p>
+                <a href="#select-premium">Select Premium</a>
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Actions -->
+      <p>
+        <a href="{{ url_for('home') }}">Skip</a>
+        <a href="{{ url_for('dashboard') }}">Next</a>
+      </p>
+    </main>
+  </body>
+</html>

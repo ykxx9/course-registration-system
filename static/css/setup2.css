@@ -1,0 +1,243 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+body {
+  background: #fff; /* Page white */
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+/* Main container */
+main {
+  background: linear-gradient(135deg, #7b2ff7, #c034eb); /* Purple gradient card */
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Page Heading */
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Progress Steps */
+nav[aria-label="Progress"] ol {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  list-style: none;
+  padding: 0;
+}
+
+nav[aria-label="Progress"] li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+nav[aria-label="Progress"] li + li::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: -50%;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  z-index: -1;
+}
+
+nav[aria-label="Progress"] li[aria-current="step"] span {
+  background: #fff;
+  color: #7b2ff7;
+  border: 2px solid #fff;
+}
+
+nav[aria-label="Progress"] li span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+nav[aria-label="Progress"] li div {
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Billing Toggle */
+section[aria-label="Billing period"] p {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+section[aria-label="Billing period"] button {
+  flex: 1;
+  padding: 0.7rem 1.2rem;
+  border-radius: 30px;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+section[aria-label="Billing period"] button:hover,
+section[aria-label="Billing period"] button.active {
+  background: #fff;
+  color: #7b2ff7;
+}
+
+/* Plans */
+section[aria-label="Plans"] ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin-bottom: 2rem;
+  padding: 0;
+}
+
+section[aria-label="Plans"] article {
+  background: rgba(255,255,255,0.15);
+  padding: 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+section[aria-label="Plans"] article:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+}
+
+section[aria-label="Plans"] h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+section[aria-label="Plans"] ul li {
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+section[aria-label="Plans"] p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+section[aria-label="Plans"] p s {
+  opacity: 0.6;
+  margin-right: 0.5rem;
+}
+
+section[aria-label="Plans"] p strong {
+  font-weight: 700;
+}
+
+/* Select plan buttons inside cards */
+section[aria-label="Plans"] a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #7b2ff7;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+section[aria-label="Plans"] a:hover {
+  background: #f3f0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,255,255,0.4);
+}
+
+/* Skip & Next buttons */
+main > p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+main > p a {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+/* Skip button */
+main > p a[href*="dashboard"] {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+main > p a[href*="dashboard"]:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+}
+
+/* Next button */
+main > p a[href*="payment"] {
+  background: #fff;
+  color: #7b2ff7;
+  border: 2px solid #fff;
+}
+
+main > p a[href*="payment"]::after {
+  content: "→";
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+}
+
+main > p a[href*="payment"]:hover {
+  background: #f3f0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,255,255,0.4);
+}
+
+main > p a[href*="payment"]:hover::after {
+  transform: translateX(4px);
+}

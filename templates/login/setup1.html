@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/setup1.css') }}" />
+    <title>Setup your Account</title>
+  </head>
+  <body>
+    <main>
+      <h1>Setup your Account</h1>
+      <nav aria-label="Progress">
+        <ol>
+          <li aria-current="step">
+            <span>1</span>
+            <div>Basic Information</div>
+          </li>
+          <li>
+            <span>2</span>
+            <div>Choose Plan</div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>Select Payment</div>
+          </li>
+          <li>
+            <span>4</span>
+            <div>Finish</div>
+          </li>
+        </ol>
+      </nav>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Basic information</legend>
+
+          <div>
+            <label>
+              First Name
+              <input type="text" name="firstName" autocomplete="given-name" />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Last Name
+              <input type="text" name="lastName" autocomplete="family-name" />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Email Address
+              <input type="email" name="email" autocomplete="email" />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Phone Number
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Your Role
+              <input type="text" name="role" />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Password
+              <input type="password" name="password" autocomplete="new-password" />
+            </label>
+          </div>
+        </fieldset>
+        <p>
+          <a href="{{ url_for('home') }}">Skip</a>
+          <a href="{{ url_for('login_setup2') }}">Next</a>
+        </p>
+      </form>
+    </main>
+  </body>
+</html>

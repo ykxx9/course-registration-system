@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_page.css') }}" />
+    <title>Easy School Management</title>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-badge">LOGIN PAGE</div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <div class="logo-badge" aria-hidden="true">
+          <span class="logo-half left"></span>
+          <span class="logo-half right"></span>
+        </div>
+
+        <h1 class="title">Easy School Management</h1>
+
+        <div class="dots" aria-hidden="true">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="terms" />
+          <span class="box" aria-hidden="true"></span>
+          <span class="label">Accept Terms & Conditions</span>
+        </label>
+
+        <div class="actions">
+          <button class="btn ghost">Already Have an Account</button>
+          <button class="btn primary">
+            <a href="{{ url_for('home') }}">Skip</a>
+            <a href="{{ url_for('login_setup1') }}">Next</a>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 5l7 7-7 7M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

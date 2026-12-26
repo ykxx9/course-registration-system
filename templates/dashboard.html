@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 0; }
+        header { background: #1e293b; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.2rem; color: #38bdf8; }
+        header a { color: #f87171; text-decoration: none; font-weight: 600; }
+        main { max-width: 900px; margin: 28px auto; padding: 0 20px; }
+        .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; background: #1e293b; border-left: 4px solid #38bdf8; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0f172a; color: #94a3b8; font-size: 0.88rem; }
+        button { padding: 7px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .btn-enroll { background: #2563eb; color: #fff; }
+        .btn-drop { background: #dc2626; color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Course Registration System — {{ user['username'] }}</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% for msg in messages %}
+                <div class="flash">{{ msg }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <h2>Available Courses</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Title</th>
+                    <th>Credits</th>
+                    <th>Seats</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td><strong>{{ c['code'] }}</strong></td>
+                    <td>{{ c['title'] }}</td>
+                    <td>{{ c['credits'] }}</td>
+                    <td>{{ c['enrolled_count'] }} / {{ c['capacity'] }}</td>
+                    <td>
+                        {% if c['id'] in enrolled_ids %}
+                        <form action="{{ url_for('drop_course', course_id=c['id']) }}" method="POST" style="margin:0;">
+                            <button class="btn-drop" type="submit">Drop</button>
+                        </form>
+                        {% else %}
+                        <form action="{{ url_for('enroll', course_id=c['id']) }}" method="POST" style="margin:0;">
+                            <button class="btn-enroll" type="submit">Enroll</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
