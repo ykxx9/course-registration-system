@@ -1,23 +1,36 @@
-# Course Registration System (CRS)
+# Course Registration System
 
-A Flask web application for user onboarding, authentication, and student course registration backed by SQLite.
+A student onboarding and course registration app: create an account, pick a plan, then enroll in or drop courses.
+
+## Demo login
+
+| Role | Email | Password |
+|---|---|---|
+| Student | `student@crs.local` | `student123` |
 
 ## Features
-- User registration (`/register` / `/login/setup1`), plan selection (`/login/setup2`), and password-hashed session login/logout
-- Student course catalog dashboard (`/dashboard`) with pre-seeded starter courses
-- Enroll in courses (`/enroll/<course_id>`) with seat-capacity checks and drop courses (`/drop/<course_id>`)
 
-## Tech Stack
-- Python
-- Flask
-- Werkzeug Security
-- SQLite
-- HTML / CSS
+- Two-step sign up (details, then plan)
+- Email and password login with hashed passwords
+- Course list with seat limits
+- Enroll and drop courses
 
-## How to Run
+## Built with
+
+Python, Flask, Flask-SQLAlchemy, SQLite, HTML, CSS
+
+## Run locally
+
 ```bash
+git clone https://github.com/ykxx9/course-registration-system.git
+cd course-registration-system
 pip install -r requirements.txt
 python main.py
 ```
 
-Open `http://127.0.0.1:8080` in your browser.
+Then open http://127.0.0.1:8080
+
+## Good to know
+
+- Plans and prices are placeholders, there is no payment step.
+- This is a demo. Data is stored in SQLite and resets when the app is redeployed.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/setup1.css') }}" />
+    <title>Login</title>
+  </head>
+  <body>
+    <main>
+      <h1>Login</h1>
+      {% with messages = get_flashed_messages() %}
+        {% for msg in messages %}<p role="alert" style="margin-bottom:1rem;text-align:center;">{{ msg }}</p>{% endfor %}
+      {% endwith %}
+
+      <form method="post">
+        <fieldset>
+          <div><label>Email Address<input type="email" name="email" autocomplete="email" required /></label></div>
+          <div><label>Password<input type="password" name="password" autocomplete="current-password" required /></label></div>
+        </fieldset>
+        <p><button type="submit" class="submit-btn">Login</button></p>
+        <p style="justify-content:center;">New here?&nbsp;<a href="{{ url_for('login_setup1') }}" style="flex:none;padding:0;color:#fff;text-decoration:underline;">Create an account</a></p>
+      </form>
+    </main>
+  </body>
+</html>

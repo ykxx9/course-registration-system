@@ -29,7 +29,10 @@
           </li>
         </ol>
       </nav>
-      <form action="#" method="post">
+      {% with messages = get_flashed_messages() %}
+        {% for msg in messages %}<p role="alert" style="margin-bottom:1rem;text-align:center;">{{ msg }}</p>{% endfor %}
+      {% endwith %}
+      <form method="post">
         <fieldset>
           <legend>Basic information</legend>
 
@@ -50,7 +53,7 @@
           <div>
             <label>
               Email Address
-              <input type="email" name="email" autocomplete="email" />
+              <input type="email" name="email" autocomplete="email" required />
             </label>
           </div>
 
@@ -63,21 +66,14 @@
 
           <div>
             <label>
-              Your Role
-              <input type="text" name="role" />
-            </label>
-          </div>
-
-          <div>
-            <label>
               Password
-              <input type="password" name="password" autocomplete="new-password" />
+              <input type="password" name="password" autocomplete="new-password" required />
             </label>
           </div>
         </fieldset>
         <p>
-          <a href="{{ url_for('home') }}">Skip</a>
-          <a href="{{ url_for('login_setup2') }}">Next</a>
+          <a href="{{ url_for('login') }}" style="color:#fff;border:2px solid #fff;">Login instead</a>
+          <button type="submit" class="submit-btn">Next</button>
         </p>
       </form>
     </main>

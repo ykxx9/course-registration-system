@@ -40,6 +40,7 @@
         </p>
       </section>
 
+      <form method="post">
       <!-- Plans -->
       <section aria-label="Plans">
         <ul>
@@ -58,7 +59,7 @@
                 <strong>₹1000</strong>
               </p>
               <p>
-                <a href="#select-free">Select Free</a>
+                <button type="submit" name="plan" value="free" class="plan-btn">Select Free</button>
               </p>
             </article>
           </li>
@@ -78,7 +79,7 @@
                 <strong>₹4000</strong>
               </p>
               <p>
-                <a href="#select-basic">Select Basic</a>
+                <button type="submit" name="plan" value="basic" class="plan-btn">Select Basic</button>
               </p>
             </article>
           </li>
@@ -98,7 +99,7 @@
                 <strong>₹6000</strong>
               </p>
               <p>
-                <a href="#select-standard">Select Standard</a>
+                <button type="submit" name="plan" value="standard" class="plan-btn">Select Standard</button>
               </p>
             </article>
           </li>
@@ -118,17 +119,18 @@
                 <strong>₹8000</strong>
               </p>
               <p>
-                <a href="#select-premium">Select Premium</a>
+                <button type="submit" name="plan" value="premium" class="plan-btn">Select Premium</button>
               </p>
             </article>
           </li>
         </ul>
       </section>
 
+      </form>
+
       <!-- Actions -->
       <p>
-        <a href="{{ url_for('home') }}">Skip</a>
-        <a href="{{ url_for('dashboard') }}">Next</a>
+        <a href="{{ url_for('dashboard') }}">Skip</a>
       </p>
     </main>
   </body>

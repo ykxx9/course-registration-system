@@ -241,3 +241,18 @@ main > p a[href*="payment"]:hover {
 main > p a[href*="payment"]:hover::after {
   transform: translateX(4px);
 }
+
+.plan-btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #7b2ff7;
+  background: #fff;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
