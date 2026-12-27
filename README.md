@@ -1,5 +1,9 @@
 # Course Registration System
 
+**Live demo:** https://course-registration-system-eys4.onrender.com
+
+_Hosted on Render's free plan, so the first load can take about a minute._
+
 A student onboarding and course registration app: create an account, pick a plan, then enroll in or drop courses.
 
 ## Demo login
